@@ -1,0 +1,128 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>(가칭)통합 TOPIK 시뮬레이터</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#102f51;--mut:#536b80;--line:#cedae4;--green:#006c60;--blue:#005eae;--hot:#a43b25} body{margin:0;background:#eff3f6;color:var(--ink);font:16px/1.55 "Pretendard","Malgun Gothic",Arial,sans-serif;word-break:keep-all}
+header{background:#092b50;color:white}header>div,main,footer{max-width:1440px;margin:auto;padding:0 3vw}header>div,.bar,.line,.row,.tools,.spread{display:flex;align-items:center;gap:14px}header>div{min-height:78px}.word{font:bold italic 26px Arial;letter-spacing:-1px;border-right:1px solid #7390ae;padding-right:19px;margin-right:4px}.brand{font-size:19px;font-weight:bold}header a{color:#effaff;font-size:15px;text-underline-offset:4px} .end{margin-left:auto} .bar{padding:20px 0 16px;flex-wrap:wrap}.bar .tools{margin-left:auto}button,a,select,input{font:inherit;cursor:pointer}button,select,.file{background:white;border:1px solid #b5c5d4;color:var(--ink);border-radius:5px;font-weight:600;padding:8px 14px;text-decoration:none}button:hover,.file:hover{background:#e3f2fc}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #eda33e;outline-offset:2px}.primary{color:white;background:var(--blue);border-color:var(--blue)}.primary:hover{background:#004c8e}.bar button{font-size:15px}.bar small{font-variant-numeric:tabular-nums;font-size:14px}.rail{height:4px;flex:1;background:#cad8e4;min-width:60px}.rail div{background:#00796c;width:0;height:100%}.shell{display:grid;grid-template-columns:235px minmax(0,1fr);border:1px solid var(--line);background:white}aside{background:#f8fafc;border-right:1px solid var(--line);padding:15px 0}aside h3{margin:14px 18px 6px;text-transform:uppercase;letter-spacing:.05em;color:#627589;font-size:13px}nav button{display:flex;width:100%;font-size:16px;line-height:1.5;align-items:center;text-align:left;border-radius:0;border:0;border-left:4px solid transparent;background:none;padding:14px;gap:10px}nav b{font-size:14px;color:#647990}nav button.active{background:#e0edf8;color:#054d83;border-color:#006ac0}nav button.active b{color:var(--blue)}.asidefoot{padding:24px 19px 0;color:var(--mut);font-size:14px}.asidefoot a{display:inline-block;color:#035795;margin-top:12px}article{min-width:0;padding:25px clamp(20px,2.3vw,42px) 22px}.eyebrow{font-weight:700;font-size:14px;color:var(--green);letter-spacing:.02em}h1{font-size:clamp(23px,2.1vw,32px);margin:3px 0 6px;line-height:1.32;letter-spacing:-.04em}p{margin:4px 0}.lead{font-size:16px;color:var(--mut)}.screen{display:grid;grid-template-columns:1.06fr 1fr;gap:26px;margin:21px 0 13px}.block{min-width:0}h2{font-size:17px;letter-spacing:-.02em;margin:0 0 9px}.line{justify-content:space-between;gap:8px;margin:9px 0}.line label{font-size:15px;font-weight:600}select{min-width:48%;max-width:68%;font-weight:500;font-size:15px;padding:7px 8px}.out{background:#f2f7fb;padding:14px 18px;border-left:4px solid #1267a9;line-height:1.62;margin:0 0 14px}.out strong{font-size:21px}.tiny,small,.note{color:var(--mut);font-size:14px}.row{gap:10px;flex-wrap:wrap;margin:13px 0}.row button{font-size:14px;padding:7px 10px}.rside{min-width:0}details{border-bottom:1px solid var(--line);margin:0 0 15px}summary{cursor:pointer;font-size:15px;color:#244565;font-weight:bold;padding:0 0 9px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#0b2842;color:#d6f0f7;overflow:auto;max-height:136px;line-height:1.6;font-size:13px;padding:14px;margin:0 0 12px;border-radius:3px;tab-size:2}summary span{font-weight:400;color:var(--mut);font-size:13px;margin-left:8px}.result{color:var(--green);font-size:23px;line-height:1.4;font-weight:bold;margin:4px 0 9px}.bad{color:var(--hot)}.pair{display:flex;gap:12px;justify-content:space-between;padding:6px 0;border-bottom:1px solid #e2e9ee;font-size:15px}.pair b{text-align:right}.band{padding:14px 16px;background:#e8f6f1;color:#124b48;margin-top:10px;border-left:4px solid #008477}.band b{color:var(--green);padding-right:13px}.scope{margin-top:12px;color:var(--mut);font-size:14px}.scope b{color:var(--ink)}.spread{justify-content:space-between;margin-top:18px}.spread button{font-size:14px}.spread small{flex:1;text-align:center}footer{padding-top:14px;padding-bottom:20px;font-size:13px;color:#4c657a}.slider{display:block;margin-top:8px}.slider b{float:right;color:var(--blue)}input[type=range]{width:100%;accent-color:#056b9d;margin:9px 0 8px}.axis{display:grid;grid-template-columns:1fr 1fr;height:10px;background:#e8edf2;margin-top:2px}.axis span{border-right:1px solid #8793a2}.axis i{display:block;height:10px;background:#09776b}.axis span i{float:right;background:#b4412c}.flow{display:flex;align-items:center;gap:10px;font-weight:700;color:#41729e;margin-bottom:6px}.flow strong{font-size:27px;color:#073e74}.flow strong:last-of-type{color:#b22b1e}dialog{color:var(--ink);border:1px solid #98aabd;width:min(760px,92vw);padding:24px;max-height:88vh}dialog::backdrop{background:#08213980}dialog .spread{margin:0 0 12px}#entries{max-height:52vh;overflow:auto;font-size:14px}#entries p{padding:8px 0;border-bottom:1px solid var(--line)}.compact{font-size:14px} .arrow{color:#3884bf}mark{background:#ffdfc4;color:#86280f}#codeTag{font-weight:400;color:#627386}.tools{gap:8px}#auto{min-width:124px}#pause{min-width:102px} .em{color:#0067a5;font-weight:700}.ref{font-family:monospace;letter-spacing:.07em}details code{font-size:13px}.notice{display:flex;align-items:center;gap:18px;background:#f2f7fa;padding:13px;line-height:1.5}.notice small{font-size:13px}noscript{display:block;background:white;padding:18px}
+@media(max-width:1050px){.shell{grid-template-columns:186px minmax(0,1fr)}nav button{font-size:14px;padding:12px 9px}.screen{gap:16px}.line label{font-size:14px}.bar{gap:7px}.line{flex-wrap:wrap}select{font-size:14px;max-width:100%}.word{display:none}.asidefoot{font-size:13px}.band{font-size:15px}}
+@media(max-width:840px){header>div{padding:12px 3vw;flex-wrap:wrap;gap:6px;min-height:0}.brand{font-size:17px}header a{font-size:13px}.bar{padding:12px 0}.bar .tools{width:100%;margin:0}.bar .tools button{flex:1}.bar button{font-size:14px;padding:8px}#auto,#pause{min-width:0}.shell{display:block}aside{padding:0;border-right:none;border-bottom:1px solid var(--line)}nav{display:grid;grid-template-columns:repeat(3,1fr)}nav h3,.asidefoot{display:none}nav button{height:100%;padding:9px 6px;gap:4px;font-size:13px;border-bottom:1px solid #e2e9f0;line-height:1.3}nav b{font-size:11px}.screen{display:block;margin-top:15px}.rside{margin-top:19px}.spread{gap:6px}.spread button{padding:8px}.spread small{font-size:12px}article{padding:18px}.rail{flex-basis:10%}.lead{font-size:15px}.row{gap:6px}.line{flex-wrap:nowrap}mark{padding:0}.scope{line-height:1.65}select{max-width:64%}.bar small{font-size:13px}.bar .tools button{padding:7px 3px}}
+</style></head>
+<body><header><div><div class="word">TOPIK</div><div class="brand">(가칭)통합 TOPIK 시뮬레이터</div><a href="#scope" class="end" id="about">시연 범위와 근거</a></div></header>
+<main><div class="bar"><button class="primary" id="auto">▶ PoC Start</button><button id="pause">일시 정지</button><small id="elapsed">00:00 / 01:30</small><div class="rail"><div id="progress"></div></div><div class="tools"><button id="reset">초기화</button><button id="log">실행 기록</button><button id="save">결과 저장 ↓</button></div></div>
+<div class="shell"><aside><nav id="nav" aria-label="시연 단계"></nav><div class="asidefoot">모의자료로 실행합니다.<br>조건을 바꾸면 자동 시연이 멈추고 결과를 다시 계산합니다.<br><a id="download" href="./TOPIK_Demo.zip" download>오프라인 실행본 받기 ↓</a></div></aside>
+<article><div class="eyebrow" id="tag"></div><h1 id="title"></h1><p class="lead" id="lead"></p>
+<div class="screen"><div class="block"><h2>입력 조건</h2><div id="form"></div></div>
+<div class="rside"><details id="detail" open><summary>검산용 C 코드 <span id="codeTag"></span></summary><pre id="code"></pre></details><h2>실행 결과</h2><div id="result" aria-live="polite"></div></div></div>
+<div class="band" id="decision"></div><div class="scope" id="scope"></div><div class="spread"><button id="prev">← 이전</button><small id="state"></small><button id="next" class="primary">다음 →</button></div>
+<noscript>시연을 실행하려면 브라우저에서 자바스크립트를 허용하세요.</noscript></article></div>
+</main><footer>한국어능력시험 시연용 모의자료 · 입력과 계산은 이 브라우저에서 처리합니다. 실제 시험 결과나 확정 예산으로 사용할 수 없습니다.</footer>
+<dialog id="popup"><div class="spread"><h2 id="dialogtitle"></h2><button id="closebtn">닫기 ×</button></div><div id="entries"></div></dialog>
+<script>
+const defaults={missing:1,repeat:1,marks:1,topic:0,review:1,version:2,correct:8,raw:5,offset:0,answer:0,a:3,b:4,reveal:1,stt:0,gap:3,vol:100,cost:100,sec:600};
+const places=['도서관','학교','시장','공원'];
+function bigram(a,b){a=[...a];b=[...b];let pairs=b.slice(1).map((x,i)=>b[i]+x),same=0;for(let i=1;i<a.length;i++){let j=pairs.indexOf(a[i-1]+a[i]);if(j>=0){same++;pairs.splice(j,1)}}return 2*same/(a.length+b.length-2)}
+function distance(a,b){a=[...a];b=[...b];let d=Array.from({length:b.length+1},(_,i)=>i);for(let x of a){let p=d[0]++;for(let j=1;j<=b.length;j++){let o=d[j];d[j]=Math.min(p+(x!==b[j-1]),o+1,d[j-1]+1);p=o}}return d[b.length]}
+function NPV(k,volume,cost,seconds){let cap=[[75,45,25],[100,65,35],[105,85,50]],annual=[18,25,28][k]+volume*([30,50,58][k]+(k===1?(seconds-600)/30:0))-[22,19,21][k],v=0;for(let t=1;t<=8;t++)v+=(t<=3?-cap[k][t-1]*cost:annual)/Math.pow(1.045,t);return v}
+function calc(id,s){
+ if(id==='intake')return {mask:(s.missing?1:0)|(s.repeat===2?2:0)|(s.marks?4:0)};
+ if(id==='item'){const v=['책을 읽어요','공부해요','과일을 사요','산책해요'][s.topic],q='저는 '+places[s.topic]+'(　　) '+v+'.',sim=bigram(q.replace(/[ .()　]/g,''),'저는학교공부해요');return {q,sim,pass:sim<.85&&s.review===1&&s.version===2&&s.correct===8}}
+ if(id==='score'){let ref=[425,426,427,428,429,430,431,432,433,434,435];let v=ref.map((_,i)=>425+i+(i===5?s.offset:0));return {ref:ref[s.raw],value:v[s.raw],grade:v[s.raw]>=431?6:5,n:v.filter((a,i)=>a!==ref[i]).length}}
+ if(id==='write'){let answer=['토요일에 만나요.','토요일에 학교에서 만나요.','학교에서 만나요.','내일 봐요.','토요일 학교 만나요.'][s.answer],day=+answer.includes('토요일'),place=+answer.includes('학교'),expr=answer.includes('요일 학교')?1:2,point=day+place+expr;return {answer,day,place,expr,point,review:s.a!==s.b||s.a!==point}}
+ if(id==='voice'){let ref='토요일에도서관에서책을봐요',obs=['일요일에독서관에서책을사요','일요일에도서관에서책을봐요',ref,'토요일에도서관에서봐요'][s.stt],n=distance(ref,obs),pct=100*n/ref.length;return {ref,obs,n,pct,hold:pct>10||s.gap>5}}
+ let values=[0,1,2].map(k=>NPV(k,s.vol/100,s.cost/100,s.sec));return {values,best:values.indexOf(Math.max(...values)),benefit:25+s.vol/100*(50+(s.sec-600)/30)}
+}
+
+const snippets={"intake": "int intake(int missing, int second_copy, int same_content, int first_a, int first_b){\n    int mask = 0;\n    if (missing) mask |= 1;                         // 마감 보류\n    if (second_copy && !same_content) mask |= 2;   // 두 원본 보존\n    if (first_a != first_b) mask |= 4;             // 제3위원 검토\n    return mask;\n}\n", "item": "double similarity(const char32_t *a, const char32_t *b){\n    int na=0,nb=0,common=0,used[128]={0};\n    while(a[na]) ++na;\n    while(b[nb]) ++nb;\n    if(na<2 || nb<2 || nb>128) return 0.;\n    for(int i=0;i<na-1;i++) for(int j=0;j<nb-1;j++)\n        if(!used[j] && a[i]==b[j] && a[i+1]==b[j+1]){\n            used[j]=1; ++common; break;\n        }\n    return 2.0*common/(na+nb-2);\n}\nint publish(double sim,int approved,int version,int answer_count){\n    return sim<0.85 && approved && version==2 && answer_count==8;\n}\n", "score": "int scaled(int raw){return 425+raw;}\nint grade(int value){return value>=431?6:5;} // 예시 범위 425~435\nint discrepancies(int offset){\n    const int reference[11]={425,426,427,428,429,430,431,432,433,434,435};\n    int n=0;\n    for(int raw=0;raw<=10;raw++){\n        int v=scaled(raw)+(raw==5?offset:0);\n        n += v!=reference[raw] || grade(v)!=grade(reference[raw]);\n    }\n    return n;\n}\n", "write": "int writing(int day,int place,int expression){\n    return day + place + expression;  // 내용 0~2, 표현 0~2\n}\nint arbitrate(int a,int b,int proposed){\n    return a!=b || a!=proposed;\n}\n", "voice": "int distance(const char32_t *a,const char32_t *b){\n    int row[129],n=0;\n    while(b[n]) if(++n>128) return -1;\n    for(int j=0;j<=n;j++) row[j]=j;\n    for(int i=1;a[i-1];i++){\n        int prev=row[0]; row[0]=i;\n        for(int j=1;j<=n;j++){\n            int old=row[j], alt=prev+(a[i-1]!=b[j-1]);\n            int gap=1+(old<row[j-1]?old:row[j-1]);\n            row[j]=alt<gap?alt:gap;\n            prev=old;\n        }\n    }\n    return row[n];\n}\nint hold(int errors,int length,double gap){return length<=0 || 100*errors>10*length || gap>5;}\n", "impact": "double value(int k,double volume,double cost,double seconds){\n    const double cap[3][3]={{75,45,25},{100,65,35},{105,85,50}};\n    const double base[3]={18,25,28}, variable[3]={30,50,58}, op[3]={22,19,21};\n    double change=k==1?(seconds-600)/30.0:0;\n    double annual=base[k]+volume*(variable[k]+change)-op[k];\n    double pv=0;\n    for(int t=1;t<=8;t++)\n        pv+=(t<=3?-cap[k][t-1]*cost:annual)/pow(1.045,t);\n    return pv;\n}\n"};
+const $=id=>document.getElementById(id);
+const steps=[
+ ['intake','답안 대조','운영 진단','같은 답안을 두 번 받으면 두 번 채점할까요?','13개 시스템에 흩어진 응시·답안 기록을 한 원장에서 대조합니다. 담당자는 일치하지 않는 기록만 확인합니다.','모의 수납표와 수신 기록을 대조합니다. 실제 자료 이관과 복구는 사업 중 별도로 확인합니다.'],
+ ['item','출제와 문제은행','개념 실증 1 / 4','승인한 문항만 응시 화면에 게시합니다','장소에 맞춰 문항을 만들고, 기출과의 유사도와 검사지 판본을 확인합니다. 반려된 문항은 게시할 수 없습니다.','규칙에 따라 예문을 생성하고 모의 문제은행과 대조합니다. 실제 생성 모형과 현 문제은행 연동은 사업 중 검증합니다.'],
+ ['score','객관식 점수 환산','개념 실증 2 / 4','430점과 431점의 등급을 다시 확인합니다','원점수 하나를 골라 환산하고, 모의 변환표 11개 행을 모두 검산합니다. 오류를 한 건 넣어 배포 조건을 확인하세요.','모의 원점수 0~10점만 사용합니다. 실제 회차의 변환표와 모형 적합도는 승인된 자료로 검증합니다.'],
+ ['write','쓰기 1번 채점','개념 실증 3 / 4','장소를 빠뜨리면 어디에서 감점할까요?','두 위원의 점수를 먼저 기록합니다. 그 뒤 자동 판정 근거를 공개해 같은 오류를 두 번 감점했는지 확인합니다.','예시 답안 5개와 가상 4점 기준을 사용합니다. 규칙에 따른 점수는 학습 모형의 성능을 뜻하지 않습니다.'],
+ ['voice','말하기 1번 채점','개념 실증 4 / 4','인식 오류와 수험자의 발화를 구분합니다','같은 발화에 대해 인식문만 바꿔 봅니다. 전사 오류를 수험자의 언어사용 오류로 단정하지 않습니다.','합성 전사문과 예시 점수를 사용합니다. 실제 원음 인식과 채점, 위원과의 일치도는 사업 중 검증합니다.'],
+ ['impact','투자 효과 비교','교육원 재검증','처리량이 줄어도 통합 효과가 유지될까요?','채점·검토 시간과 처리량, 구축비를 바꾸면 세 대안의 순현재가치를 다시 계산합니다. 금액은 모두 비교를 위한 가정입니다.','구축 3년과 이후 운영 5년의 연말 현금흐름을 연 4.5%로 할인합니다. 시간 가치를 실제 지출 절감과 구분합니다.']
+];
+const labels=['현행 개선·고도화','기존 시스템 연계·통합','차세대 신규 구축'];
+let s={...defaults},idx=0,active=false,elapsed=0,base=0,historyRows=[],started=0,phase=-1;
+function choice(field,label,opts,start=0){
+ return '<div class="line"><label for="'+field+'">'+label+'</label><select id="'+field+'" data-field="'+field+'">'+opts.map((t,i)=>'<option value="'+(start+i)+'" '+(s[field]===start+i?'selected':'')+'>'+t+'</option>').join('')+'</select></div>'
+}
+function slide(field,label,min,max){return '<label class="slider">'+label+'<b id="v'+field+'"></b><input aria-label="'+label+'" type="range" data-field="'+field+'" min="'+min+'" max="'+max+'" value="'+s[field]+'"></label>'}
+const secTxt=v=>Math.floor(v/60)+'분 '+(v%60)+'초';
+const btn=(type,label)=>'<button data-action="'+type+'">'+label+'</button>';
+const out=(l,v)=>'<div class="out"><div class="tiny">'+l+'</div><strong>'+v+'</strong></div>';
+const pair=(x,y,bad=false)=>'<div class="pair"><span>'+x+'</span><b class="'+(bad?'bad':'')+'">'+y+'</b></div>';
+const status=(v,bad=false)=>'<div class="result '+(bad?'bad':'')+'">'+v+'</div>';
+const signed=v=>(v>0?'+':'')+v.toFixed(1);
+function display(source,skip=false){
+ const [id,name,tag,title,lead,scope]=steps[idx],r=calc(id,s);
+ $('title').textContent=title;$('tag').textContent=tag;$('lead').textContent=lead;$('scope').innerHTML='<b>시연 범위</b>　'+scope;
+ let c=snippets[id];if(id==='item')c=c.slice(c.indexOf('int publish'))+'\n'+c.slice(0,c.indexOf('int publish'));
+ if(id==='voice')c=c.slice(c.indexOf('int hold'))+'\n'+c.slice(0,c.indexOf('int hold'));
+ $('code').textContent=c.trim();$('codeTag').textContent='src/topik.c';$('code').scrollTop=0;
+ document.querySelectorAll('nav button').forEach((e,k)=>{e.classList.toggle('active',idx===k);e.setAttribute('aria-current',idx===k?'step':'false')});
+ let f='',g='',d='',record='';
+ if(id==='intake'){
+  f='<div class="out"><div class="flow"><strong>13</strong>개 시스템 <span class="arrow">→</span> <strong>1</strong>개 통합시스템</div>8개 업무서비스가 응시·평가 이력을 공유</div>'+choice('missing','지필 답안 M01',['정상 수납','1장 누락'])+choice('repeat','전자 답안 K17',['한 번 수신','같은 2판 중복','다른 내용의 2판'])+choice('marks','두 위원 총점 20점',['첫 요소 6점과 6점','첫 요소 6점과 2점'])+'<div class="row">'+btn('resolve','누락 보완·점수 확인')+btn('conflict','서로 다른 답안 수신')+'</div>';
+  const n=[1,2,4].filter(v=>v&r.mask).length;
+  record='담당자 확인 '+n+'건';g=status(record,n>0)+pair('수납번호 P01',s.missing?'원본 확인 전 마감 보류':'수납 완료',s.missing)+pair('전자 답안',['1건 접수','한 번만 채점','두 원본 보존'][s.repeat],s.repeat===2)+pair('채점 요소',s.marks?'제3위원 검토':'두 위원 일치',s.marks);d=n?'시험 본부는 미해결 건의 원본과 판정 사유를 확인한 뒤 마감합니다.':'중복은 한 건으로 처리하고 담당자가 마감 여부를 결정합니다.'
+ }else if(id==='item'){
+  f=out('알맞은 조사를 고르세요.　① 에서　② 에　③ 가',r.q)+choice('topic','출제 주제',places)+choice('review','출제위원 판정',['반려','승인','개작 요청'])+choice('version','게시할 검사지',['1판','2판'],1)+choice('correct','결과 화면',['7 / 10','8 / 10'],7)+'<div class="row">'+btn('dup','기출과 같은 문항')+btn('good','승인본으로 재시험')+'</div>';
+  record=r.pass?'응시 결과 대조 완료':'게시·인수 보류';
+  g=status(record,!r.pass)+pair('문항의 정답','① 에서')+pair('기출과 두 글자 유사도',r.sim.toFixed(2)+(r.sim>=.85?' · 중복 후보':''),r.sim>=.85)+pair('모의 문제은행',s.review===1&&r.sim<.85?'승인본 2판':'위원 검토 필요')+pair('판본과 정답 수',s.version===2&&s.correct===8?'2판 · 8개 일치':'판본 또는 결과 불일치',s.version!==2||s.correct!==8);
+  d=r.sim>=.85?'유사도 0.85 이상인 후보는 출제위원이 직접 중복 여부를 판단합니다.':s.review!==1?'반려하거나 개작을 요청한 문항은 제외합니다.':r.pass?'승인한 문항과 판본, 응시 결과가 일치합니다. 출제위원이 최종 채택합니다.':'현행 승인본과 다른 판본 또는 응시 결과를 확인한 뒤 재시험합니다.'
+ }else if(id==='score'){
+  f=out('환산할 점수　·　가상 원점수 '+s.raw+'점',r.value+'점　→　'+r.grade+'급')+choice('raw','원점수',Array.from({length:11},(_,i)=>i+'점'))+choice('offset','5점 환산 행',['기준과 일치','1점 높게 입력'])+'<div class="row">'+btn('boundary','등급 경계 바꾸기')+btn('err','오류 1건 넣기')+'</div>';
+  record=r.n?'변환표 배포 보류':'11개 행 모두 일치';g=status(record,!!r.n)+pair('선택한 행의 기준값',r.ref+'점')+pair('5점의 환산 결과',(430+s.offset)+'점 · '+(5+s.offset)+'급',s.offset)+pair('전체 불일치',r.n+' / 11건',r.n);
+  d=r.n?'기준표와 한 건이라도 다르면 배포를 보류합니다. 5점 행을 바로잡은 뒤 다시 검산합니다.':'기존 표의 재현을 확인했습니다. 새 변환표의 채택은 등급 이동을 검토한 교육원이 결정합니다.'
+ }else if(id==='write'){
+  f=out('만날 요일과 장소를 쓰세요.','“'+r.answer+'”')+choice('answer','예시 답안',['요일만','요일과 장소','장소만','둘 다 누락','조사 누락'])+choice('a','위원 A',[0,1,2,3,4].map(x=>x+'점'))+choice('b','위원 B',[0,1,2,3,4].map(x=>x+'점'))+'<div class="row">'+btn('reveal',s.reveal?'점수 다시 입력':'위원 점수 확정 후 근거 공개')+'</div>';
+  record=s.reveal?(r.review?'제3위원 검토':'점수 일치'):'위원 독립 채점 중';
+  g=status(record,r.review&&s.reveal)+(s.reveal?pair('내용·과제수행',(r.day+r.place)+' / 2점　'+(!r.place&&!r.day?'요일·장소 누락':!r.place?'장소 누락':!r.day?'요일 누락':'모두 포함'))+pair('언어사용',r.expr+' / 2점')+pair('예시 판정과 위원 점수',r.point+'점　/　'+s.a+'점 · '+s.b+'점'):'<p>두 위원이 점수를 입력할 때 자동 판정과 근거를 가립니다.</p>');
+  d=!s.reveal?'두 점수를 기록하고 근거 공개를 선택하세요.':r.review?'누락은 내용에서만 감점합니다. 제3위원이 차이를 확인하고 최종 점수와 사유를 기록합니다.':'두 위원과 예시 판정이 일치합니다. 실제 성적은 위원 확인을 거쳐 확정합니다.'
+ }else if(id==='voice'){
+  const marked=[...r.obs].map((v,k)=>s.stt<3&&v!==r.ref[k]?'<mark>'+v+'</mark>':v).join('');
+  f='<div class="out"><div class="tiny">기준 전사　·　공백 제외 13자</div><div class="ref">'+r.ref+'</div><div class="tiny" style="margin-top:8px">자동 인식문 예시</div><div class="ref">'+marked+'</div></div>'+choice('stt','인식 결과',['3자 대체','1자 대체','일치','2자 누락'])+choice('gap','모어 간 격차',['3%p','4%p','5%p','6%p'],3)+'<div class="row">'+btn('fix','기준 전사로 교체')+btn('gap','집단 격차 확대')+'</div>';
+  record=r.hold?'자동 적용 보류':'위원 대조 진행';g=status(record,r.hold)+pair('문자 오류율',r.n+' / 13자 · '+r.pct.toFixed(1)+'%',r.pct>10)+pair('모어 간 격차',s.gap+'%p',s.gap>5)+pair('내용 · 전달력 · 언어사용 예시',r.n?'3 · 4 · 4점':'4 · 4 · 4점')+'<p class="tiny">예시 점수는 미리 설정한 값입니다. 전달력은 원음으로만 확인합니다.</p>';
+  d=r.hold?'오류율 10% 또는 모어 간 격차 5%p 초과로 해당 집단의 적용을 보류하고 원음을 확인합니다.':'인식 기준을 통과해도 발화전달력과 채점의 타당성은 원음과 위원 점수로 따로 확인합니다.'
+ }else{
+  f=slide('vol','기준 대비 처리량',60,130)+slide('cost','기준 대비 구축비',80,130)+slide('sec','연계·통합안의 건당 절감 시간',300,900)+'<div class="row">'+btn('base','기준값')+btn('lower','처리량 80%')+btn('higher','구축비 110%')+btn('less','13초 감소')+'</div><p class="tiny">기준 물량은 연 40만 건의 채점·검토, 시간 가치는 시간당 3만 원입니다.</p>';
+  const max=Math.max(...r.values.map(Math.abs),1);
+  record='연계·통합 '+signed(r.values[1])+'억 원';g=status(record,r.values[1]<0)+r.values.map((v,i)=>pair((i+1)+'　'+labels[i],signed(v)+'억 원',v<0)+'<div class="axis"><span>'+(v<0?'<i style="width:'+(-100*v/max)+'%"></i>':'')+'</span>'+(v>0?'<i style="width:'+(100*v/max)+'%"></i>':'')+'</div>').join('')+'<p class="tiny">연계·통합안의 연간 총편익 '+r.benefit.toFixed(1)+'억 원</p>';
+  d=r.values[r.best]<0?'세 대안 모두 비용이 편익을 웃돕니다. 교육원은 적용 범위와 연차별 투자 규모를 재검토합니다.':labels[r.best]+'안의 순현재가치가 가장 큽니다. '+(s.sec===587&&s.vol===100&&s.cost===100?'13초 차이로 신규 구축안이 약 460만 원 앞섭니다.':'교육원은 실측 시간과 기술 검증 결과를 함께 보고 투자 순서를 결정합니다.')
+ }
+ if(!skip)$('form').innerHTML=f;
+ if(id==='impact'){ $('vvol').textContent=s.vol+'%';$('vcost').textContent=s.cost+'%';$('vsec').textContent=secTxt(s.sec)}
+ $('result').innerHTML=g;$('decision').innerHTML='<b>판정과 후속 조치</b>'+d;$('prev').disabled=idx===0;$('next').textContent=idx===5?'처음으로 ↺':'다음 →';
+ const details={...r};if(id==='write'&&!s.reveal){delete details.point;delete details.review;delete details.expr}
+ historyRows.push({order:historyRows.length+1,step:name,event:source,inputs:{...s},result:record,calculation:details,decision:d});
+ if(historyRows.length>3000)historyRows.shift();clock();
+}
+function clock(){
+ const n=Math.floor(elapsed/1000);
+ $('elapsed').textContent='0'+Math.floor(n/60)+':'+String(n%60).padStart(2,'0')+' / 01:30';
+ $('progress').style.width=(elapsed/900)+'%';$('pause').textContent=active?'Ⅱ 일시 정지':n===90?'재시작':'▶ 이어보기';$('state').textContent=(active?'자동 시연':n===90?'시연 완료':'직접 실행')+'　·　'+(idx+1)+' / 6';
+}
+function stop(){active=false;clock()}
+function jump(i){stop();idx=i;elapsed=i*15000;phase=i*2;display('단계 선택')}
+function play(){active=true;started=performance.now();base=elapsed;clock()}
+function auto(){s={...defaults};idx=0;elapsed=0;phase=0;display('자동 시연 시작');play()}
+const actions=[{},{missing:0,marks:0},{topic:1},{topic:0},{raw:5},{raw:6},{reveal:0},{reveal:1},{stt:0},{stt:2},{vol:100,cost:100,sec:600},{vol:80}];
+setInterval(()=>{if(!active)return;elapsed=Math.min(90000,base+performance.now()-started);let p=Math.min(11,Math.floor(elapsed/7500));while(p>phase){phase++;idx=Math.floor(phase/2);Object.assign(s,actions[phase]);display('자동 시연 '+(phase+1))}if(elapsed>=90000)stop();clock()},160);
+$('nav').innerHTML=steps.map((v,i)=>(['<h3>분절형 고부담 운영</h3>','<h3>4대 개념 실증</h3>','','','','<h3>추가 제안</h3>'][i])+'<button data-step="'+i+'"><b>0'+(i+1)+'</b>'+v[1]+'</button>').join('');
+$('nav').onclick=e=>{let t=e.target.closest('[data-step]');if(t)jump(+t.dataset.step)};
+$('form').addEventListener('focusin',e=>{if(e.target.matches('input,select'))stop()});
+$('form').oninput=e=>{let t=e.target;if(!t.dataset.field)return;stop();s[t.dataset.field]=Number(t.value);if(['a','b','answer'].includes(t.id))s.reveal=0;display('조건 변경',t.type==='range');if(t.type!=='range')$(t.id).focus({preventScroll:true})};
+$('form').onclick=e=>{let a=e.target.dataset.action;if(!a)return;stop();const act={resolve:{missing:0,marks:0,repeat:1},conflict:{repeat:2},dup:{topic:1},good:{topic:0,review:1,version:2,correct:8},boundary:{raw:s.raw===5?6:5,offset:0},err:{raw:5,offset:1},reveal:{reveal:1-s.reveal},fix:{stt:2},gap:{gap:6},base:{vol:100,cost:100,sec:600},lower:{vol:80,cost:100,sec:600},higher:{vol:100,cost:110,sec:600},less:{vol:100,cost:100,sec:587}};Object.assign(s,act[a]);display(e.target.textContent)};
+$('auto').onclick=auto;$('pause').onclick=()=>active?stop():elapsed===90000?auto():play();$('next').onclick=()=>jump((idx+1)%6);$('prev').onclick=()=>jump(Math.max(0,idx-1));
+$('reset').onclick=()=>{s={...defaults};jump(0)};
+function pop(title,html){stop();$('dialogtitle').textContent=title;$('entries').innerHTML=html;$('popup').showModal()}
+$('closebtn').onclick=()=>$('popup').close();
+$('log').onclick=()=>pop('이 창의 실행 기록　·　'+historyRows.length+'건',historyRows.slice().reverse().map(x=>'<p><b>'+x.order+'　'+x.step+'</b>　'+x.event+'　'+x.result+'<br>'+x.decision+'</p>').join(''));
+$('about').onclick=e=>{e.preventDefault();pop('시연 범위와 검산 기준','<p>한국어능력시험(TOPIK) 운영을 가정한 개념 실증(PoC) 시연입니다. 수험자 개인정보와 실제 답안은 사용하지 않습니다.</p>'+steps.map((v,i)=>'<p><b>'+(i+1)+'. '+v[1]+'</b><br>'+v[5]+'</p>').join('')+'<p>두 글자씩 나눈 문항의 유사도는 공통 쌍 수의 두 배를 전체 쌍 수로 나눕니다. 문자 오류율은 삽입·삭제·대체의 최소 횟수를 기준 문자 수로 나눕니다.</p><p>세 대안의 연차별 가정과 확인 절차는 실행본에 포함했습니다. 화면은 자바스크립트로 실행하며, 같은 규칙의 C 원본과 기대값을 검산용으로 제공합니다.</p><p>실행 기록은 이 창에만 최대 3,000건 남으며 새로고침하면 사라집니다. 초기화는 조건만 되돌립니다.</p>'+((location.protocol==='file:')?'':'<p><a download href="./TOPIK_Demo.zip">오프라인 실행본과 검산 자료 받기</a></p>'))};
+$('save').onclick=()=>{stop();const a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify({type:"TOPIK 모의실험 기록",version:"1.0",runs:historyRows},null,2)],{type:'application/json'}));a.href=url;a.download='TOPIK_모의실험_기록.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000)};
+const q=new URLSearchParams(location.search),start=steps.findIndex(a=>a[0]===q.get('step'));
+if(location.protocol==='file:')$('download').remove();
+if(innerWidth<840)$('detail').open=false;
+if(start>=0||q.get('manual')==='1'||/\/START\.html$/i.test(location.pathname))jump(Math.max(0,start));else auto();
+
+</script></body></html>
