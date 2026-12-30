@@ -1,10 +1,18 @@
-# (가칭)통합 TOPIK 시뮬레이터
+# 한국어능력시험(TOPIK) 시연 프로그램
 
-[**▶ PoC Start · 90초 무음 시연**](https://topik-assessment-lab.realbabbo.chatgpt.site/)　·　[조건 직접 변경](https://topik-assessment-lab.realbabbo.chatgpt.site/?manual=1)　·　[실행본 받기](https://topik-assessment-lab.realbabbo.chatgpt.site/TOPIK_Demo.zip)
+## 본문 · 4대 PoC(Proof of Concept, 개념 실증)
 
-한국어능력시험 운영을 가정해 답안 대조부터 네 가지 개념 실증, 투자 효과 비교까지 이어지는 심사위원용 프로그램입니다. 실제 원자료, 문항, 수험자 정보는 포함하지 않았습니다.
+[**▶ PoC Start**](https://topik-assessment-lab.realbabbo.chatgpt.site/poc/) · 출제, 점수 환산, 쓰기, 말하기를 19단계로 자동 시연합니다.
 
-## 실행 방법
+[두 프로그램 오프라인 실행본 받기](https://topik-assessment-lab.realbabbo.chatgpt.site/TOPIK_82.zip) · 압축을 푼 뒤 **01_PoC/PoC Start.html** 또는 **02_Simulator/00_START.html**을 엽니다.
+
+## 추가 제안 · (가칭)통합 TOPIK 시뮬레이터
+
+[**▶ Simulator Start**](https://topik-assessment-lab.realbabbo.chatgpt.site/simulator/) · [조건 직접 변경](https://topik-assessment-lab.realbabbo.chatgpt.site/simulator/?manual=1) · [시뮬레이터만 받기](https://topik-assessment-lab.realbabbo.chatgpt.site/simulator/TOPIK_Demo.zip)
+
+교육원이 답안 누락과 중복을 확인하고 처리량과 채점 시간을 바꿔 투자 대안별 효과를 비교할 수 있습니다. 90초 자동 시연에는 모의자료를 사용합니다.
+
+## 시뮬레이터 실행 방법
 
 압축을 풀고 **00_START.html**을 열면 설치나 로그인 없이 여섯 단계가 15초씩 진행됩니다. **START.html**은 자동 재생 없이 열립니다. 왼쪽에서 단계를 고른 다음 조건을 바꾸면 실행 결과와 판정 근거가 바뀝니다. **실행 기록**으로 변경 순서를 확인하고 **결과 저장**으로 이 창의 입력값과 결과를 내려받을 수 있습니다.
 
