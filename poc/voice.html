@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self' 'unsafe-inline' file:;media-src data:;style-src 'self' 'unsafe-inline' file:;connect-src 'none';base-uri 'none'">
+<title>말하기 자동채점 · 실제 녹음 비교</title>
+<style>
+body{margin:0;background:#ebf1f5;color:#103249;font:1rem/1.5 'Noto Sans CJK KR','Malgun Gothic',sans-serif}
+header{background:#0d283d;color:white;padding:17px 24px;font-weight:700}
+header span{font-size:.94rem;margin-left:14px;color:#b0e6dc}
+main{max-width:940px;margin:clamp(10px,4vw,54px) auto;padding:clamp(12px,3vw,36px);background:white;border:1px solid #d1dfe7;border-radius:12px}
+@media(max-width:560px){header{padding:10px 12px}header span{display:block;margin:2px 0 0}}
+</style>
+<link rel="stylesheet" href="voice.css">
+</head>
+<body>
+<header>한국어능력시험(TOPIK) <span>말하기 자동채점 · 원음과 자동 전사 대조</span></header>
+<main id="voice-main"></main>
+<script src="voice-data.js"></script>
+<script src="voice-1.js"></script>
+<script src="voice-2.js"></script>
+<script src="voice-3.js"></script>
+<script src="voice.js"></script>
+<script>
+function displayVoice(page){
+ document.getElementById('voice-main').innerHTML=page==='evidence'?SpeechDemo.evidence():SpeechDemo.panel(undefined,false);
+ window.scrollTo(0,0);
+}
+SpeechDemo.bind({pause:()=>{},page:displayVoice});
+displayVoice('main');
+</script>
+</body></html>

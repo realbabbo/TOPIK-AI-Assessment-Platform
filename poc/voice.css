@@ -1,0 +1,73 @@
+body:not(.focus) #stack.sv-expanded{grid-template-rows:minmax(104px,1fr) minmax(0,3fr)}
+.sv{--teal:#00695f;--red:#ab302b;--navy:#102e43;--muted:#476479;--line:#d6e3eb;container-type:inline-size;color:var(--navy);font:400 1rem/1.48 'Noto Sans CJK KR','Malgun Gothic',sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+.sv *{box-sizing:border-box}
+.sv button,.sv select{font-family:inherit;font-size:.875rem;font-weight:600;line-height:1.35;cursor:pointer;color:var(--navy);margin:0;max-width:100%}
+.sv :is(button,select):focus-visible,.sv-link:focus-visible{outline:3px solid #1a78ba;outline-offset:2px}
+.sv .sv-heading,.sv .sv-foot{display:flex;align-items:center;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;font-size:.875rem;color:var(--teal);font-weight:650}
+.sv h1{font-size:clamp(1.09rem,2.7cqw,1.38rem);font-weight:750;line-height:1.35;margin:2px 0 10px;color:var(--navy);letter-spacing:-.035em}
+.sv .sv-link,button.sv-link{color:#175e84;border:0;background:none;padding:3px 0;text-decoration:underline;text-underline-offset:3px;font-size:.875rem;font-weight:600}
+.sv .sv-link:hover,button.sv-link:hover{color:var(--teal);background:#eef9f7}
+.sv .sv-tools{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 10px}
+.sv .sv-btn,.sv .sv-num{border-radius:6px;border:1px solid #b9cedb;background:#fff;display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:36px;padding:6px 11px}
+.sv button:hover:not(:disabled){background:#e3f5f1;color:var(--teal);border-color:var(--teal)}
+.sv .sv-btn.sv-primary,.sv .sv-btn[aria-pressed=true],.sv .sv-current .sv-num{background:var(--teal);border-color:var(--teal);color:#fff}
+.sv .sv-btn.sv-primary:hover,.sv .sv-btn.sv-primary[aria-pressed=true]{background:#064d4a;color:white}
+.sv button:disabled{opacity:.58;cursor:default}
+.sv #sv-now{font-size:.813rem;color:var(--teal);font-weight:650;margin-left:auto}
+.sv .sv-head,.sv .sv-line{display:grid;grid-template-columns:23% 35% minmax(0,1fr);align-items:center;gap:0;font-size:1rem}
+.sv .sv-head{background:#eef4f8;color:#37546b;border-top:1px solid #c9dbe7;padding:4px 0;font-size:.875rem;font-weight:650}
+.sv .sv-head>*,.sv .sv-line>span{padding:0 10px;min-width:0}
+.sv .sv-head label{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.sv .sv-head select{padding:4px 6px;border-radius:4px;border:1px solid #b5cedc;background:white;min-width:0;font-size:.84375rem}
+.sv .sv-line{min-height:47px;padding:4px 0;border-bottom:1px solid var(--line);letter-spacing:-.025em}
+.sv .sv-line.sv-current{background:#e2f6f1;box-shadow:inset 3px 0 0 var(--teal)}
+.sv .sv-sample{border:0;background:transparent;display:flex;gap:8px;align-items:center;text-align:left;padding:2px 9px;min-height:36px}
+.sv .sv-num{flex:none;gap:2px;min-height:30px;padding:3px 8px 3px 5px;color:var(--teal);border-color:#abc9cc;font-weight:700}
+.sv .sv-wave{display:flex;flex:1;height:28px;align-items:center;overflow:hidden;background:#7195a8;mask-image:linear-gradient(#000,#000)}
+.sv .sv-current .sv-wave{background:linear-gradient(90deg,var(--teal) var(--progress,0%),#84aaa9 var(--progress,0%))}
+.sv .sv-wave i{position:relative;flex:1;min-width:0}
+.sv .sv-wave i:before,.sv .sv-wave i:after{content:'';position:absolute;left:0;right:0;height:40px;background:#fff;bottom:100%}
+.sv .sv-wave i:after{bottom:auto;top:100%}
+.sv .sv-current .sv-wave i:before,.sv .sv-current .sv-wave i:after{background:#e2f6f1}
+.sv .sv-word{font-weight:750;color:#005f57;background:#d9f2ea;border-radius:4px;padding:1px 3px}
+.sv .sv-word.sv-wrong{color:var(--red);background:#fdeae6}
+.sv .sv-m{display:none}
+.sv .sv-metrics{display:flex;align-items:center;flex-wrap:wrap;gap:3px 30px;margin:8px 0;font-size:.9rem;font-weight:600}
+.sv .sv-metrics>div{display:flex;align-items:baseline;gap:8px}
+.sv .sv-metrics strong{font:750 1.25rem/1.28 Arial,sans-serif;font-variant-numeric:tabular-nums}
+.sv #sv-pres{color:var(--red)}
+.sv .sv-metrics span,.sv .sv-foot{color:var(--muted);font-size:.8125rem;font-weight:400}
+.sv .sv-action{padding:7px 11px;background:#eef5f9;border-left:3px solid #197a83;font-size:.9375rem;line-height:1.5}
+.sv .sv-action b{color:var(--teal);margin-right:10px}
+.sv .sv-foot{margin:5px 0 0}
+.sv.sv-ev h2{font-size:1.06rem;margin:14px 0 7px;color:var(--navy)}
+.sv.sv-ev p{font-size:.9375rem;line-height:1.65;margin:6px 0 10px;color:#304e63}
+.sv-case{padding:9px 0;border-top:1px solid var(--line)}
+.sv-case>b{display:block;margin-bottom:5px}
+.sv-case>div,.sv-evidence-line{display:flex;gap:6px 14px;flex-wrap:wrap;align-items:center;font-size:.93125rem;margin:2px 0}
+.sv-case>div span:first-child,.sv-evidence-line b{min-width:205px;color:var(--muted)}
+.sv-evidence-line{padding:6px 0;border-bottom:1px solid var(--line)}
+@container(max-width:735px){
+ .sv .sv-head,.sv .sv-line{grid-template-columns:18% 38% 44%;font-size:.94rem}
+ .sv .sv-head{font-size:.84rem}
+ .sv .sv-sample{padding:2px 5px;gap:4px}.sv .sv-head>*,.sv .sv-line>span{padding:0 6px}
+ .sv .sv-btn{padding:5px 8px}.sv .sv-wave i:nth-child(odd){display:none}
+ .sv .sv-head label{gap:3px}.sv .sv-head select{font-size:.81rem}
+ .sv .sv-action{font-size:.9rem}
+}
+@container(max-width:604px){
+ .sv .sv-head,.sv .sv-line{display:grid;grid-template-columns:22% 78%;row-gap:3px}
+ .sv .sv-head>span{display:none}.sv .sv-head label{grid-column:1 / -1;justify-content:start;gap:9px;padding:2px 8px}
+ .sv .sv-line{padding:7px 0}.sv .sv-sample{grid-row:1/3;flex-direction:column;padding:0 3px}
+ .sv .sv-wave{flex:none;width:85%;height:16px}
+ .sv .sv-m{display:inline-block;width:2.4rem;font-size:.8125rem;color:var(--muted)}
+ .sv .sv-metrics{font-size:.875rem;gap:6px 16px}
+ .sv .sv-metrics>div{gap:5px}.sv .sv-metrics strong{font-size:1.12rem}
+ .sv .sv-heading{font-size:.8125rem}.sv .sv-foot{align-items:flex-start}
+ .sv .sv-btn{flex:1 0 auto;font-size:.87rem}.sv .sv-tools{gap:5px}
+ .sv .sv-case>div{display:block;font-size:.875rem;margin:5px 0}.sv .sv-case>div span:first-child{display:block;font-size:.8125rem}
+}
+@media(min-width:961px) and (max-height:780px){
+ body:not(.focus) #stack.sv-expanded{grid-template-rows:minmax(86px,1fr) minmax(0,3.45fr)}
+ .sv .sv-line{min-height:40px;padding:1px 0}.sv .sv-metrics{margin:5px 0}.sv h1{margin:1px 0 6px}.sv .sv-tools{margin-bottom:6px}
+}

@@ -6,6 +6,22 @@
 
 [두 프로그램 오프라인 실행본 받기](https://topik-assessment-lab.realbabbo.chatgpt.site/TOPIK_82.zip) · 압축을 푼 뒤 **01_PoC/PoC Start.html** 또는 **02_Simulator/00_START.html**을 엽니다.
 
+## 말하기 자동채점 ㅣ 제안요약서 본문 74쪽 · 기술 별첨 21쪽
+
+[**실제 녹음 3건 비교**](https://topik-assessment-lab.realbabbo.chatgpt.site/poc/?area=voice) · [재생 화면 소스](poc/voice.html) · [전사 결과와 구간 정보](poc/voice-data.js) · [측정 방법](docs/VALIDATION.md#말하기-녹음-대조)
+
+**2·3번 이어 듣기**는 두 문장을 차례로 재생합니다. **두 어절만 듣기**로 ‘밥를’과 ‘밥을’을 바로 비교합니다. 0.75배속을 선택하거나 1~3번을 따로 들을 수 있습니다.
+
+| 녹음 | 원음 기준 전사 | 세 가지 자동 전사의 공통 내용 |
+| --- | --- | --- |
+| 1 | 저는 토요일에 친구를 만납니다. | 저는 토요일에 친구를 만납니다. |
+| 2 | 저는 아침에 **밥를** 먹어요. | 저는 아침에 **밥을** 먹어요. |
+| 3 | 저는 아침에 밥을 먹어요. | 저는 아침에 밥을 먹어요. |
+
+시연자가 의도한 조사 오류 한 건이 모두 같은 표현으로 전사됐습니다. 녹음 당시의 자동 전사와 Whisper small 및 Whisper large-v3-turbo는 각각 **문자 오류율 3.03%(1/33자), 조사 오류 보존율 0%(0/1건)**입니다. 2번의 언어사용을 판단할 때 위원이 원음을 다시 확인하는 이유를 보여 줍니다. 한 화자의 예시이며 전체 수험자에 대한 성능 추정치는 아닙니다.
+
+오프라인 합본은 **01_PoC/말하기 비교.html**에서 바로 재생합니다. 저장소를 통째로 내려받은 경우 압축을 풀고 **poc/voice.html**을 엽니다. 실행 중 음성인식 모델을 호출하거나 점수를 확정하지 않습니다. 기존 합성음 사례는 4대 PoC 말하기 화면에서 별도로 볼 수 있습니다.
+
 ## 추가 제안 · (가칭)통합 TOPIK 시뮬레이터
 
 [**▶ Simulator Start**](https://topik-assessment-lab.realbabbo.chatgpt.site/simulator/) · [조건 직접 변경](https://topik-assessment-lab.realbabbo.chatgpt.site/simulator/?manual=1) · [시뮬레이터만 받기](https://topik-assessment-lab.realbabbo.chatgpt.site/simulator/TOPIK_Demo.zip)
@@ -41,4 +57,4 @@
 
 [모의자료와 검증 범위](docs/VALIDATION.md) · [C 원본](src/topik.c) · [검산 결과](tests/reference.csv) · [파일 목록](MANIFEST.csv)
 
-현행 문제은행의 실제 등록, 신규 모형 학습, 음성 인식과 원음 채점, 실제 운용 환경의 인수시험은 보유 자료와 발주기관의 승인 환경에서 별도로 검증합니다.
+현행 문제은행의 실제 등록, 신규 모형 학습, 대규모 음성인식 및 원음 채점 성능, 실제 운용 환경의 인수시험은 보유 자료와 발주기관의 승인 환경에서 별도로 검증합니다.
