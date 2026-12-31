@@ -1,13 +1,30 @@
-<!DOCTYPE html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>검산</title><style>body{max-width:780px;margin:auto;padding:20px;font:16px/1.6 sans-serif;color:#153452}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #dce8f0;padding:6px;text-align:left}th{background:#eaf4f9}h2,td:last-child{color:#006655}</style><h1>모의 시연 계산 검산</h1><h2></h2><p>금액은 소수점 첫째 자리 반올림 기준입니다. 판정값 1은 참, 0은 거짓입니다. 답안 대조는 마감 보류 1, 두 원본 보존 2, 제3위원 검토 4를 합산합니다.</p><table><thead><tr><th>사례</th><th>실행값</th><th>기대값</th><th>비교</th></tr></thead><tbody></tbody></table><script>const defaults={missing:1,repeat:1,marks:1,topic:0,review:1,version:2,correct:8,raw:5,offset:0,answer:0,a:3,b:4,reveal:1,stt:0,gap:3,vol:100,cost:100,sec:600};
+<!DOCTYPE html><html lang="ko"><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>검산</title><style>body{max-width:780px;margin:auto;padding:20px;font:16px/1.6 sans-serif;color:#153452}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #dce8f0;padding:6px;text-align:left}th{background:#eaf4f9}h2,td:last-child{color:#006655}</style><h1>모의 시연 계산 검산</h1><h2></h2><p><a href="https://github.com/realbabbo/TOPIK-AI-Assessment-Platform/blob/main/docs/VALIDATION.md" target="_blank" rel="noopener">검산 방법과 가정 ↗</a>　<a href="https://github.com/realbabbo/TOPIK-AI-Assessment-Platform/blob/main/tests/reference.csv" target="_blank" rel="noopener">C 검산 33건 ↗</a></p><p>브라우저에서는 C 검산 33건에 전사 오류율 23.1% 확인을 추가해 총 34건을 계산합니다.</p><p>금액은 소수점 첫째 자리 반올림 기준입니다. 판정값 1은 참, 0은 거짓입니다. 답안 대조는 마감 보류 1, 두 원본 보존 2, 제3위원 검토 4를 합산합니다.</p><table><thead><tr><th>사례</th><th>실행값</th><th>기대값</th><th>비교</th></tr></thead><tbody></tbody></table><script>const defaults={missing:1,repeat:1,marks:1,topic:0,review:1,version:2,correct:8,raw:5,offset:0,answer:0,a:3,b:4,reveal:0,stt:0,gap:3,vol:100,cost:100,sec:600};
 const places=['도서관','학교','시장','공원'];
 function bigram(a,b){a=[...a];b=[...b];let pairs=b.slice(1).map((x,i)=>b[i]+x),same=0;for(let i=1;i<a.length;i++){let j=pairs.indexOf(a[i-1]+a[i]);if(j>=0){same++;pairs.splice(j,1)}}return 2*same/(a.length+b.length-2)}
 function distance(a,b){a=[...a];b=[...b];let d=Array.from({length:b.length+1},(_,i)=>i);for(let x of a){let p=d[0]++;for(let j=1;j<=b.length;j++){let o=d[j];d[j]=Math.min(p+(x!==b[j-1]),o+1,d[j-1]+1);p=o}}return d[b.length]}
 function NPV(k,volume,cost,seconds){let cap=[[75,45,25],[100,65,35],[105,85,50]],annual=[18,25,28][k]+volume*([30,50,58][k]+(k===1?(seconds-600)/30:0))-[22,19,21][k],v=0;for(let t=1;t<=8;t++)v+=(t<=3?-cap[k][t-1]*cost:annual)/Math.pow(1.045,t);return v}
+// 두 시연에서 같은 모의 문항과 4점 예시만 사용한다. 실제 채점 모형이나 공식 배점은 적용하지 않는다.
+const writingPrompt='친구에게 만날 요일과 장소를 알려 주세요.';
+const writingSamples=['토요일에 만나요.','토요일에 학교에서 만나요.','학교에서 만나요.','내일 봐요.','토요일 학교 만나요.'];
+const writingLabels=['요일만','요일과 장소','장소만','둘 다 누락','조사 누락'];
+const writingReveal='위원 채점 후 AI 근거 공개';
+function writingExample(index,a,b){
+ const answer=writingSamples[index];
+ if(!answer)return null;
+ const day=+answer.includes('토요일'),place=+answer.includes('학교'),expr=index===4?1:2;
+ const content=day+place,point=content+expr;
+ const gap=(!day&&!place)?'요일·장소 누락':!place?'장소 누락':!day?'요일 누락':'요일·장소 충족';
+ const reason=(!day&&!place)?'요일과 장소는 내용 및 과제수행에서만 각각 1점 감점합니다.':content<2?gap+'은 내용 및 과제수행에서만 1점 감점합니다.':expr<2?'조사 누락은 언어사용에서만 1점 감점합니다.':'요일과 장소를 모두 밝히고 조사도 바르게 썼습니다.';
+ const review=a!==b||a!==point;
+ const decision=review?'제3위원 재심':'점수 일치';
+ const action=review?'제3위원이 원답안과 채점기준을 대조하고 최종 점수와 사유를 기록합니다.':'위원이 근거를 확인한 뒤 최종 점수를 확정합니다.';
+ return {answer,day,place,expr,point,content,review,gap,reason,decision,action};
+}
 function calc(id,s){
  if(id==='intake')return {mask:(s.missing?1:0)|(s.repeat===2?2:0)|(s.marks?4:0)};
  if(id==='item'){const v=['책을 읽어요','공부해요','과일을 사요','산책해요'][s.topic],q='저는 '+places[s.topic]+'(　　) '+v+'.',sim=bigram(q.replace(/[ .()　]/g,''),'저는학교공부해요');return {q,sim,pass:sim<.85&&s.review===1&&s.version===2&&s.correct===8}}
  if(id==='score'){let ref=[425,426,427,428,429,430,431,432,433,434,435];let v=ref.map((_,i)=>425+i+(i===5?s.offset:0));return {ref:ref[s.raw],value:v[s.raw],grade:v[s.raw]>=431?6:5,n:v.filter((a,i)=>a!==ref[i]).length}}
- if(id==='write'){let answer=['토요일에 만나요.','토요일에 학교에서 만나요.','학교에서 만나요.','내일 봐요.','토요일 학교 만나요.'][s.answer],day=+answer.includes('토요일'),place=+answer.includes('학교'),expr=answer.includes('요일 학교')?1:2,point=day+place+expr;return {answer,day,place,expr,point,review:s.a!==s.b||s.a!==point}}
+ if(id==='write')return writingExample(s.answer,s.a,s.b);
  if(id==='voice'){let ref='토요일에도서관에서책을봐요',obs=['일요일에독서관에서책을사요','일요일에도서관에서책을봐요',ref,'토요일에도서관에서봐요'][s.stt],n=distance(ref,obs),pct=100*n/ref.length;return {ref,obs,n,pct,hold:pct>10||s.gap>5}}
  let values=[0,1,2].map(k=>NPV(k,s.vol/100,s.cost/100,s.sec));return {values,best:values.indexOf(Math.max(...values)),benefit:25+s.vol/100*(50+(s.sec-600)/30)}
 }
@@ -26,8 +43,8 @@ test('결과 불일치',+f('item',{correct:7}).pass,0);
 test('모의 게시',+f('item').pass,1);
 test('430점',f('score').grade,5);test('431점',f('score',{raw:6}).grade,6);
 test('전 행 대조',f('score').n,0);test('환산 오류',f('score',{offset:1}).n,1);
-test('쓰기 장소 누락',f('write').point,3);test('쓰기 두 요소',f('write',{answer:1}).point,4);
-test('쓰기 재검토',+f('write').review,1);test('쓰기 일치',+f('write',{b:3}).review,0);
+test('쓰기 자동채점 · 장소 누락',f('write').point,3);test('쓰기 자동채점 · 요일과 장소 충족',f('write',{answer:1}).point,4);
+test('쓰기 자동채점 · 제3위원 재심',+f('write').review,1);test('쓰기 자동채점 · 점수 일치',+f('write',{b:3}).review,0);
 test('전사 3자',f('voice').n,3);test('전사 오류율',f('voice').pct,23.1);test('문자 삽입',distance('가나','가다나'),1);test('문자 삭제',distance('가나다','가다'),1);
 test('허용 범위',+f('voice',{gap:5,stt:1}).hold,0);test('모어 간 격차',+f('voice',{gap:6,stt:2}).hold,1);test('오류율 초과',+f('voice').hold,1);
 [[{},[-34.9,29.5,27.9]],[{vol:80},[-57.9,-8.9,-16.7]],[{cost:110},[-48.4,11,5.7]]].forEach(([v,e],i)=>e.forEach((n,k)=>test(['기준','처리량 80%','구축비 110%'][i]+' 대안 '+(k+1),f('impact',v).values[k],n)));

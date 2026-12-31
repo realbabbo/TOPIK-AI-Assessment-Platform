@@ -42,7 +42,7 @@ int discrepancies(int offset){
 }
 // [write]
 int writing(int day,int place,int expression){
-    return day + place + expression;  // 내용 0~2, 표현 0~2
+    return day + place + expression;  // 내용 및 과제수행 0~2, 언어사용 0~2
 }
 int arbitrate(int a,int b,int proposed){
     return a!=b || a!=proposed;
